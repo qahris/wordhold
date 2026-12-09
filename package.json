@@ -1,0 +1,28 @@
+{
+  "name": "wordhold",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "description": "Wordhold: a 3D hex-conquest game mode for Word Bomb, built with the official SDK",
+  "scripts": {
+    "start": "node --env-file-if-exists=.env --import tsx src/main.ts",
+    "test": "node --import tsx test/wordhold.test.ts",
+    "check": "tsc --noEmit",
+    "tune": "node --import tsx tools/tune.ts",
+    "build:client": "node tools/build-client.mjs"
+  },
+  "dependencies": {
+    "@wordbombio/sdk": "^4.0.0",
+    "tsx": "^4.19.2"
+  },
+  "devDependencies": {
+    "@types/node": "^22.9.0",
+    "typescript": "^5.6.0",
+    "esbuild": "^0.28.2",
+    "three": "^0.180.0",
+    "postprocessing": "^6.39.6",
+    "three.quarks": "^0.18.0",
+    "gsap": "^3.15.1",
+    "zzfx": "^1.4.0"
+  }
+}

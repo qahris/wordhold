@@ -1,0 +1,5 @@
+node_modules/
+.env
+data/
+preview/
+tools/preview/*-data.json

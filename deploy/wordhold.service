@@ -1,0 +1,26 @@
+# Service systemd de Wordhold (le bot du mode de jeu).
+# Installé par : sudo bash deploy/install.sh
+[Unit]
+Description=Wordhold, mode de jeu Word Bomb
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/wordhold
+ExecStart=/usr/bin/node --max-old-space-size=160 --env-file-if-exists=.env --import tsx src/main.ts
+Restart=on-failure
+RestartSec=10
+Environment=TZ=Europe/Paris
+Environment=NODE_ENV=production
+User=wordhold
+# Peu de mémoire suffit : Wordhold ne doit pas gêner les autres services de la machine
+MemoryMax=220M
+NoNewPrivileges=true
+ProtectSystem=strict
+ReadWritePaths=/opt/wordhold/data
+ProtectHome=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

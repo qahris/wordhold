@@ -1,0 +1,126 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wordhold</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-screen="lobby">
+<canvas id="gl"></canvas>
+<div id="labels" class="labels"></div>
+<div id="fx"></div>
+<div id="mark" class="mark" hidden></div>
+
+<section id="hud" hidden>
+  <div class="topbar">
+    <div id="teamsL" class="side"></div>
+    <div class="mid"><span id="clock" class="clock">0:00</span><div id="tug" class="tug"></div><span id="free" class="free"></span><span id="x2" class="x2" data-t="x2" hidden></span></div>
+    <div id="teamsR" class="side right"></div>
+  </div>
+  <div id="feed" class="feed"></div>
+  <div id="say" class="say"></div>
+  <div id="banner" class="banner"></div>
+  <div id="last" class="last" hidden><b></b><div class="pips"><i></i><i></i><i></i><i></i><i></i></div><span></span></div>
+  <div id="up" class="up" hidden></div>
+  <div id="typing" class="typing"></div>
+  <form id="bar" class="bar" hidden autocomplete="off">
+    <div class="field"><div id="mirror" class="mirror" aria-hidden="true"></div><input id="box" maxlength="40" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"></div>
+    <span class="enter">⏎</span>
+  </form>
+  <p id="spect" class="spect" data-t="spectate" hidden></p>
+  <div class="tools">
+    <button id="quality" class="tool" title="Qualité">HD</button>
+    <button id="recenter" class="tool" title="Recentrer">⌖</button>
+    <button class="tool help" title="Règles">?</button>
+  </div>
+  <div id="toast" class="toast"></div>
+</section>
+
+<section id="lobby" class="screen">
+  <div class="card lobby-card">
+    <img class="logo" src="logo.svg" alt="Wordhold">
+    <p class="tagline" data-t="tagline"></p>
+    <h3 data-t="lobby.best"></h3>
+    <ol id="best" class="best"></ol>
+    <p class="wait" data-t="lobby.wait"></p>
+    <button class="btn help" data-t="lobby.rules"></button>
+  </div>
+</section>
+
+<section id="vote" class="screen" hidden>
+  <div class="card setup">
+    <h2 data-t="vote.title"></h2>
+    <h3 data-t="setup.foes"></h3>
+    <div class="seg"><button data-n="1">1</button><button data-n="2">2</button><button data-n="3">3</button></div>
+    <p class="hint" data-t="setup.more"></p>
+    <h3 data-t="setup.lord"></h3>
+    <div class="lords">
+      <button data-l="mix"><span class="face">🎲</span><b data-t="setup.mix"></b><small data-t="setup.mix.d"></small></button>
+      <button data-l="brick"><span class="face">🧱</span><b data-t="lord.brick"></b><small data-t="lord.brick.d"></small></button>
+      <button data-l="quill"><span class="face">🪶</span><b data-t="lord.quill"></b><small data-t="lord.quill.d"></small></button>
+      <button data-l="ink"><span class="face">🖋️</span><b data-t="lord.ink"></b><small data-t="lord.ink.d"></small></button>
+    </div>
+    <h3 data-t="setup.diff"></h3>
+    <div class="seg diffs">
+      <button data-d="normal"><b data-t="vote.normal"></b><small data-t="vote.normal.d"></small></button>
+      <button data-d="dur"><b data-t="vote.dur"></b><small data-t="vote.dur.d"></small></button>
+      <button data-d="cauchemar"><b data-t="vote.cauchemar"></b><small data-t="vote.cauchemar.d"></small></button>
+    </div>
+    <div class="go-row"><button class="btn primary go" data-t="setup.go"></button><span class="count"></span></div>
+  </div>
+</section>
+
+<section id="intro" class="screen" hidden>
+  <h2></h2>
+  <span class="count"></span>
+</section>
+
+<section id="over" class="screen" hidden>
+  <div class="card">
+    <h2></h2>
+    <p class="why"></p>
+    <p class="record" data-t="record" hidden></p>
+    <ol class="rank"></ol>
+    <div class="titles"></div>
+    <p class="back" data-t="over.back"></p>
+  </div>
+</section>
+
+<section id="rules" class="modal" hidden>
+  <div class="card">
+    <h2 data-t="rules.title"></h2>
+    <ul class="list"></ul>
+    <div class="row"><button class="btn again" data-t="rules.again"></button><button class="btn close" data-t="rules.close"></button></div>
+  </div>
+</section>
+
+<section id="tuto" class="tuto" hidden>
+  <div class="card">
+    <span class="step"></span>
+    <h3></h3>
+    <p></p>
+    <p class="pause"></p>
+    <div class="row"><button class="btn skip"></button><button class="btn next primary"></button></div>
+  </div>
+</section>
+
+<div id="offline" class="offline" data-t="offline" hidden></div>
+<div id="loading">Wordhold…</div>
+<script>
+  // Sans WebGL 2, on le dit au lieu de rester bloqué sur le chargement
+  (function () {
+    var c = document.createElement("canvas");
+    var ok = !!(window.WebGL2RenderingContext && c.getContext("webgl2"));
+    if (!ok) {
+      document.getElementById("loading").textContent = "WebGL 2 is required to play Wordhold / WebGL 2 est nécessaire pour jouer.";
+      return;
+    }
+    var s = document.createElement("script");
+    s.type = "module";
+    s.src = "app.js";
+    document.body.appendChild(s);
+  })();
+</script>
+</body>
+</html>
